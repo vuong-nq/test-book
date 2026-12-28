@@ -4,6 +4,18 @@
         "description": "📛🔻📛"
     },
     "data": [
+        {
+            "name": "18MH Novel",
+            "author": "kaju",
+            "path": "https://raw.githubusercontent.com/kajugod/test-book/main/18mh/plugin.zip",
+            "version": 1,
+            "source": "https://18mh.net/novel",
+            "icon": "https://raw.githubusercontent.com/kajugod/test-book/main/18mh/icon.png",
+            "description": "Đọc truyện chữ tiếng Trung trên 18MH. Tìm bằng link hoặc mã truyện.",
+            "type": "chinese_novel",
+            "locale": "zh_CN",
+            "tag": "nsfw"
+        },
 	{
             "name": "xiutaku",
             "author": "kaju",
