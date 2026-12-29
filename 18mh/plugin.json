@@ -2,7 +2,7 @@
     "metadata": {
         "name": "18MH Novel",
         "author": "kaju",
-        "version": 1,
+        "version": 2,
         "source": "https://18mh.net/novel",
         "regexp": "^(?:https?://)?(?:www\\.)?18mh\\.net/novel/detail(?:/[0-9]+/?(?:[?#].*)?|\\?id=[0-9]+(?:[&#].*)?)$",
         "description": "Đọc truyện chữ tiếng Trung trên 18MH. Tìm bằng link hoặc mã truyện.",
