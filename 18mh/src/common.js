@@ -1,5 +1,6 @@
 // Tham khảo cấu trúc HTML của 18MH: https://github.com/dat-bi/ext-vbook/tree/main/extensions/18mh
-var HOST = "https://18mh.net";
+load("config.js");
+var HOST = BASE_URL;
 
 function absoluteUrl(value) {
     var url = String(value || "").trim();
@@ -27,14 +28,18 @@ function bookUrl(value) {
 }
 
 function coverUrl(image) {
-    return absoluteUrl(String(image.attr("data-src")) || String(image.attr("src")));
+    if (!image) return "";
+    var url = absoluteUrl(String(image.attr("data-src")) || String(image.attr("src")));
+    return url ? "https://base64-image.luhanhgia09.workers.dev/proxy?url=" + url : "";
 }
 
 function bookInfo(doc) {
+    var title = doc.select(".detail-page__title").first();
+    var author = doc.select('.detail-page__meta-item a[href*="/author/"]').first();
     return {
-        name: String(doc.select(".detail-page__title").text()).trim(),
-        cover: coverUrl(doc.select(".detail-page__poster-img")),
-        author: String(doc.select('.detail-page__meta-item a[href*="/author/"]').text()),
+        name: title ? String(title.text()).trim() : "",
+        cover: coverUrl(doc.select(".detail-page__poster-img").first()),
+        author: author ? String(author.text()) : "",
         host: HOST
     };
 }
@@ -57,7 +62,7 @@ function readPage(url, parse) {
 
 function categories(doc) {
     var data = [], seen = {};
-    var links = doc.select('a[href*="/novel/all/"], a[href*="/novel/all?"], a.detail-page__tag[href], .detail-page__tag a[href]');
+    var links = doc.select('a[href*="/novel/all/"], a[href*="/novel/all?"], .detail-page__meta-item a[href*="/all/"], a.detail-page__tag[href], .detail-page__tag a[href]');
     for (var i = 0; i < links.size(); i++) {
         var link = links.get(i);
         var input = novelUrl(link.attr("href"));

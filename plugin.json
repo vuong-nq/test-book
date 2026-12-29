@@ -8,7 +8,7 @@
             "name": "18MH Novel",
             "author": "kaju",
             "path": "https://raw.githubusercontent.com/vuong-nq/test-book/main/18mh/plugin.zip",
-            "version": 2,
+            "version": 3,
             "source": "https://18mh.net/novel",
             "icon": "https://raw.githubusercontent.com/vuong-nq/test-book/main/18mh/icon.png",
             "description": "Đọc truyện chữ tiếng Trung trên 18MH. Tìm bằng link hoặc mã truyện.",
